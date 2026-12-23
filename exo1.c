@@ -5,7 +5,6 @@
 #define N 999
 
 typedef bool TabBool[N + 1];
-
 typedef struct cellule *Liste;
 typedef struct cellule
 {
