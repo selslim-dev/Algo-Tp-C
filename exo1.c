@@ -1,5 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+
+#define N 999
+
+typedef bool TabBool[N + 1];
 
 typedef struct cellule *Liste;
 typedef struct cellule
@@ -19,24 +24,58 @@ Liste Ajouter_tete(Liste tete, int x)
     }
     return tete;
 }
-Liste Afficher_liste(Liste tete)
+
+void Afficher_liste(Liste tete)
 {
     while (tete != NULL)
     {
         printf("element -> %d\n", tete->info);
-        *tete = *tete->svt;
+        tete = tete->svt;
     }
-    return tete;
+}
+
+void Liberer_liste(Liste tete)
+{
+    while (tete != NULL)
+    {
+        Liste tmp = tete;
+        tete = tete->svt;
+        free(tmp);
+    }
 }
 
 int main(void)
 {
-    Liste tete;
-    int i;
-    tete = NULL;
-    for (i = 1000; i >= 2; i--)
+    TabBool premier;
+
+    for (int i = 2; i <= N; i++)
     {
-        tete = Ajouter_tete(tete, i);
-    };
+        premier[i] = true;
+    }
+
+    int i = 2;
+    while (i * i <= N)
+    {
+        if (premier[i])
+        {
+            for (int j = i * i; j <= N; j += i)
+            {
+                premier[j] = false;
+            }
+        }
+        i += 1;
+    }
+
+    Liste tete = NULL;
+    for (i = N; i >= 2; i--)
+    {
+        if (premier[i])
+        {
+            tete = Ajouter_tete(tete, i);
+        }
+    }
+
     Afficher_liste(tete);
+    // Liberer_liste(tete);
+    return 0;
 }
